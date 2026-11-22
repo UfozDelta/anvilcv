@@ -3,7 +3,7 @@ import { CATEGORIES, type Bullet, type GenerationConfig, type Story } from './ap
 import { fitOf, needsRefit } from './bulletLength';
 
 /** The four lenses, in display order. */
-export const LENS_ORDER: string[] = CATEGORIES.map(c => c.slug);
+const LENS_ORDER: string[] = CATEGORIES.map(c => c.slug);
 
 /** A bank under this many stories gets the warning in the page header. */
 export const STORY_MIN = 3;
@@ -11,7 +11,7 @@ export const STORY_MIN = 3;
 /** REJECTED is the trash: kept on the server, hidden everywhere in the UI. */
 export const isLive = (b: Bullet) => b.status !== 'REJECTED';
 
-export const lensLabel = (slug: string) => CATEGORIES.find(c => c.slug === slug)?.label ?? slug;
+const lensLabel = (slug: string) => CATEGORIES.find(c => c.slug === slug)?.label ?? slug;
 
 const lensIndex = (slug: string) => {
   const i = LENS_ORDER.indexOf(slug);
@@ -21,14 +21,14 @@ const lensIndex = (slug: string) => {
 /** A story carries a lens only if it was tagged with it. Asking for another lens is a weak fit, not an error. */
 export const weakFit = (story: Story, lens: string) => !story.lenses.includes(lens);
 
-export interface LensGroup {
+interface LensGroup {
   lens: string;
   label: string;
   wordings: Bullet[];
   weakFit: boolean;
 }
 
-export interface StoryGroup {
+interface StoryGroup {
   story: Story;
   wordings: Bullet[];
   lenses: LensGroup[];

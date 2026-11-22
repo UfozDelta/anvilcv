@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { api, CATEGORIES } from './api';
 
 export interface Lens { slug: string; label: string; blurb: string }
-export interface FieldPreset { field: string; name: string; lenses: Lens[]; skillLabels: string[] }
+interface FieldPreset { field: string; name: string; lenses: Lens[]; skillLabels: string[] }
 interface FieldView { field: string; preset: FieldPreset; available: FieldPreset[] }
 
 /** What the app shows until /api/field answers (and for a failed load): the software field. */
@@ -45,9 +45,4 @@ export function useField() {
 
   const setField = async (field: string) => publish(await api.put<FieldView>('/api/field', { field }));
   return { field: view.field, lenses: view.preset.lenses, skillLabels: view.preset.skillLabels, available: view.available, setField };
-}
-
-/** Set the field right after sign-up, before any page has loaded it. */
-export async function saveField(field: string) {
-  publish(await api.put<FieldView>('/api/field', { field }));
 }

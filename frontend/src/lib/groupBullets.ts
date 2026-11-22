@@ -6,7 +6,7 @@ export interface BulletGroup {
   items: RankedBullet[];
 }
 
-export interface GroupedBullets {
+interface GroupedBullets {
   experience: BulletGroup[];
   projects: BulletGroup[];
 }

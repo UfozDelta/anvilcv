@@ -1,6 +1,6 @@
 /** Best-effort parsing of the free-text `dates` on an experience ("Jun 2024 – Present", "2019 – 2021"). */
 
-export type Span = { start: number; end: number; present: boolean };
+type Span = { start: number; end: number; present: boolean };
 
 const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 

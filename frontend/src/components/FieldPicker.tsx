@@ -1,4 +1,4 @@
-export const FIELD_OPTIONS = [
+const FIELD_OPTIONS = [
   ['software', 'Software'],
   ['mechanical', 'Mechanical (beta)'],
   ['other', 'Other / not sure'],

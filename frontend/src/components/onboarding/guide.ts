@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { getRoad, type Progress, type Road } from './store';
 
-export type StepId = 'import' | 'profile' | 'entry' | 'generate' | 'approve' | 'tailor' | 'page';
+type StepId = 'import' | 'profile' | 'entry' | 'generate' | 'approve' | 'tailor' | 'page';
 export type Step = { id: StepId; label: string; title: string; body: string; done: boolean; path: string };
 
 const LIST = /^\/(experiences|projects)$/;

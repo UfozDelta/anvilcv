@@ -34,7 +34,7 @@ export const BULLETS: Bullet[] = [
 /** The bullets the Assembly variant drops onto the page, in order. */
 export const ASSEMBLY_PICKS = ['b2', 'b1', 'b3', 'b5', 'b8'];
 
-export type SampleJd = {
+type SampleJd = {
   id: string;
   label: string;
   role: string;

@@ -1,6 +1,6 @@
 // Demo content for the landing "How it works" stage. Product-shaped, not real users or jobs.
 
-export const PAGE_SLOTS = 6;
+const PAGE_SLOTS = 6;
 /** Max bullets one role or project may put on the page. */
 export const CAP = 3;
 export const AVG_SEC = 17.2;
@@ -96,7 +96,7 @@ function termRegex(terms: string[]) {
   return new RegExp(`(^|[^\\w-])(${terms.map(esc).join('|')})(?![\\w-])`, 'gi');
 }
 
-export type Seg = { t: string; kw?: string };
+type Seg = { t: string; kw?: string };
 
 /** Splits text into plain runs and keyword hits, tagged with the keyword label. */
 export function segments(text: string, keywords: Keyword[]): Seg[] {

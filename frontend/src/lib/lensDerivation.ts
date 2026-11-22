@@ -42,22 +42,6 @@ export const TECH_CATEGORY: Record<string, string> = {
   elasticsearch: 'data', stripe: 'backend',
 };
 
-/**
- * Substring-tolerant lookup for a tech-stack token. The extractor names
- * specific, often versioned tech ("PostgreSQL 16", "Redis Streams"), so an
- * exact match on TECH_CATEGORY misses almost everything — a plain substring
- * check would too, since short keys like "go" or "next" sit inside unrelated
- * words ("mongodb", "django", "algorithm"). Word-boundary match avoids that.
- * Returns undefined (no wrong default) when nothing in the map appears in the token.
- */
-export function matchTechCategory(token: string): string | undefined {
-  const t = token.toLowerCase();
-  for (const [key, category] of Object.entries(TECH_CATEGORY)) {
-    if (new RegExp(`\\b${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(t)) return category;
-  }
-  return undefined;
-}
-
 export const TECH_TEMPLATES: Record<string, string> = {
   postgres: 'Optimized a hot Postgres query path, cutting p95 read latency **140ms**.',
   redis: 'Introduced a Redis-backed cache in front of the pricing lookup, cutting DB load **30%**.',
@@ -69,7 +53,7 @@ export const TECH_TEMPLATES: Record<string, string> = {
   encryption: 'Rotated token encryption to AES-256-GCM with per-tenant keys.',
 };
 
-export const NARRATIVE_LABEL: Record<string, string> = {
+const NARRATIVE_LABEL: Record<string, string> = {
   yourRole: 'Your role', ownership: 'Ownership', scaleImpact: 'Scale & impact',
   hardestProblem: 'Hardest problem', technicalDecisions: 'Technical decisions',
   userImpact: 'Who it served', securityPosture: 'Security & compliance',
@@ -80,7 +64,7 @@ export const NARRATIVE_CATEGORY: Record<string, string> = {
   hardestProblem: 'systems', technicalDecisions: 'systems', userImpact: 'frontend', securityPosture: 'security',
 };
 
-export function firstClause(text: string): string {
+function firstClause(text: string): string {
   return text.split(/[.;\n]/)[0].trim();
 }
 

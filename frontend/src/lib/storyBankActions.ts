@@ -1,10 +1,10 @@
 // The write steps of the story bank, kept free of React so they can be tested directly.
 import type { Bullet } from './api';
 
-export type WordingStatus = Bullet['status'];
+type WordingStatus = Bullet['status'];
 
 /** What Undo needs to put a trashed wording back. */
-export interface UndoState {
+interface UndoState {
   id: string;
   prev: WordingStatus;
 }

@@ -5,7 +5,7 @@ const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080';
 // Exported so SSE callers (useEventLog) can prepend the same base URL.
 export const API_BASE = BASE;
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(public status: number, message: string, public body?: unknown) {
     super(message);
   }
@@ -77,8 +77,8 @@ export interface Project {
   kind: ProjectKind;
   name: string;
   description: string;
-  /** Long-form architecture/role overview used as generation context — filled in later via
-   *  Info & Context, separate from the short `description` shown in list rows. Lab-only for now. */
+  /** Long-form architecture/role overview used as generation context — populated by the GitHub
+   *  explorer, separate from the short `description` shown in list rows. */
   contextDescription?: string | null;
   githubUrl?: string | null;
   repoContextReady?: boolean;
@@ -180,16 +180,6 @@ export interface RepoMap {
   } | null;
 }
 
-/** One evidence span a bullet traces to — a file line range, or a commit. */
-export interface BulletSource {
-  path: string | null;
-  startLine: number;
-  endLine: number;
-  commit: string | null;
-  field: string;
-  claim: string;
-}
-
 /** Result of POST /api/projects/{id}/bullets/refit — `bullets` is the project's full bank after the pass. */
 export interface RefitResponse {
   checked: number;
@@ -262,9 +252,9 @@ export interface OutcomeHistoryEntry {
   changedAt: string;
 }
 
-export type BoldDensity = 'NONE' | 'LIGHT' | 'HEAVY';
+type BoldDensity = 'NONE' | 'LIGHT' | 'HEAVY';
 export type Tone = 'CONSERVATIVE' | 'NEUTRAL' | 'AGGRESSIVE';
-export type ActionVerbStyle = 'TECHNICAL' | 'LEADERSHIP' | 'IMPACT';
+type ActionVerbStyle = 'TECHNICAL' | 'LEADERSHIP' | 'IMPACT';
 
 export interface GenerationConfig {
   wordFilterEnabled: boolean;
@@ -299,7 +289,7 @@ export interface ParsedProject {
   bullets: string[];
 }
 
-export interface ParseResumeResponse {
+interface ParseResumeResponse {
   experiences: ParsedExperience[];
   projects: ParsedProject[];
 }

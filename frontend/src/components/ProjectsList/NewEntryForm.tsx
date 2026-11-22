@@ -80,7 +80,7 @@ export function NewEntryForm({ kind, onCreate, onCancel }: {
 
       {field('Short description',
         <textarea rows={2} value={description} onChange={e => setDescription(e.target.value)}
-          placeholder="One or two sentences — shown in the list. Full context goes in Info & Context after this is created." />)}
+          placeholder="One or two sentences — shown in the list. Link a GitHub repo to enrich AI context." />)}
 
       {err && <div className="err ap-err" role="alert">{err}</div>}
       <div className="nf__actions">

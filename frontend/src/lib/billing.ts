@@ -10,7 +10,7 @@ async function go(path: string, body?: unknown): Promise<void> {
 }
 
 /** Checkout for starter, pro or pack. Free accounts only; others are told to use the portal. */
-export const startCheckout = (plan: string) => go('/api/billing/checkout', { plan });
+const startCheckout = (plan: string) => go('/api/billing/checkout', { plan });
 
 /** Runs a checkout once at a time. On failure the buttons come back and the message is shown. */
 export function guardedCheckout(plan: string, busy: boolean, setBusy: (b: boolean) => void, setErr: (m: string | null) => void): void {

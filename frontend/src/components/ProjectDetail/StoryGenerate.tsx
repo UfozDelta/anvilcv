@@ -10,7 +10,7 @@ type SB = ReturnType<typeof useStoryBank>;
 const NEW = '+new';
 
 /** Lens cards, same names and order as the lab's story-flow prototype. */
-export const GENERATE_LENSES: { slug: string; name: string; tip: string }[] = [
+const GENERATE_LENSES: { slug: string; name: string; tip: string }[] = [
   { slug: 'ai-ml', name: 'AI/ML', tip: 'Models, training, prediction' },
   { slug: 'backend', name: 'Backend', tip: 'APIs, services, storage' },
   { slug: 'data', name: 'Data Eng', tip: 'Pipelines, parsing, ingestion' },

@@ -47,7 +47,7 @@ export function repoActionBlocked(kind: string, acknowledged: boolean): boolean 
 export const REPO_WARNING_TEXT =
   "Work code may be under NDA or your employer's confidentiality terms. Repo map reads your code and sends excerpts to an AI provider. Use at your own risk — you are responsible for what you submit.";
 
-export const REPO_STORAGE_TEXT =
+const REPO_STORAGE_TEXT =
   'What AnvilCV saves: a summary of each module, and up to 15 lines of source for each claim the explorer cites, on this experience. The full repository is held in memory during a run and is not saved.';
 
 function RepoWarning({ ack, onAck }: { ack: boolean; onAck: (v: boolean) => void }) {

@@ -17,7 +17,7 @@ const stageColor = (s: string) => COLOR[s] ?? 'var(--ink)';
 
 const DEFAULT_W = 560, DEFAULT_H = 240, NODE_W = 14;
 
-export interface Transition { from: string; to: string; count: number }
+interface Transition { from: string; to: string; count: number }
 
 /**
  * An application's outcomes in the order they were set, with corrections undone: moving it back

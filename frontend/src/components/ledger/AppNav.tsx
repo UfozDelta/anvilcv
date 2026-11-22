@@ -21,7 +21,7 @@ export const ACCOUNT: Item[] = [
 ];
 const NEW: Item = { to: '/new', label: 'New application' };
 /** What a signed-out visitor gets: only places that work without an account. */
-export const GUEST: Item[] = [
+const GUEST: Item[] = [
   { to: '/jobs', label: 'Jobs' },
   { to: '/pricing', label: 'Pricing' },
 ];
